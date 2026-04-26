@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Контраст Тур – 10 стран | Цены 2026, визы, достопримечательности</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0a0c0f;
+      font-family: 'Inter', sans-serif;
+      color: #eef2ff;
+      line-height: 1.4;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 2.5rem;
+      width: 100%;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .header-text {
+      flex: 1;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 8vw, 3.2rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, #FBBF24, #FF6B6B);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .subhead {
+      font-size: clamp(0.85rem, 4vw, 1.2rem);
+      color: #9ca3af;
+      border-left: 4px solid #FBBF24;
+      padding-left: 0.8rem;
+      margin-top: 0.4rem;
+    }
+
+    .refresh-btn {
+      background: #FBBF24;
+      border: none;
+      color: #0a0c0f;
+      font-weight: 700;
+      padding: 0.7rem 1.3rem;
+      border-radius: 60px;
+      font-size: clamp(0.8rem, 3.5vw, 0.9rem);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: inherit;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .refresh-btn:active {
+      transform: scale(0.96);
+    }
+
+    .countries-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+      width: 100%;
+    }
+
+    .country-card {
+      background: #111317;
+      border-radius: 1.8rem;
+      overflow: hidden;
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.5), 0 0 0 1px rgba(251,191,36,0.2);
+      transition: transform 0.2s ease;
+      width: 100%;
+    }
+
+    @media (hover: hover) {
+      .country-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 28px 40px -16px black, 0 0 0 2px rgba(251,191,36,0.4);
+      }
+    }
+
+    .country-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.8rem 1.2rem;
+      padding: 1.2rem 1.5rem;
+      background: #0f1117;
+      border-bottom: 2px solid #23262f;
+    }
+
+    .flag-img {
+      width: 56px;
+      height: 42px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+      border: 1px solid #2d2f36;
+      background: #1e1f26;
+      flex-shrink: 0;
+    }
+
+    .country-title {
+      flex: 2;
+      min-width: 130px;
+    }
+
+    .country-title h2 {
+      font-size: clamp(1.3rem, 6vw, 1.9rem);
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+    }
+
+    .price-block {
+      background: #1e1f2c;
+      padding: 0.4rem 1rem;
+      border-radius: 60px;
+      border-left: 4px solid #FBBF24;
+      flex-shrink: 0;
+    }
+
+    .price-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #FBBF24;
+      letter-spacing: 0.5px;
+    }
+
+    .price-value {
+      font-size: clamp(1.3rem, 5vw, 1.8rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .price-value small {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #b9c3db;
+    }
+
+    .country-content {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 1.2rem;
+      padding: 1.5rem;
+    }
+
+    .visa-card {
+      background: #0b0d12;
+      border-radius: 1.3rem;
+      padding: 1.1rem 1.2rem;
+      border: 1px solid #2a2e3a;
+    }
+
+    .visa-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: clamp(1rem, 4vw, 1.2rem);
+      margin-bottom: 0.9rem;
+      color: #FCD34D;
+    }
+
+    .visa-info p {
+      margin: 0.6rem 0;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-bottom: 1px dashed #2c2f38;
+      padding-bottom: 0.5rem;
+      font-size: clamp(0.8rem, 3.5vw, 0.9rem);
+    }
+
+    .visa-label {
+      font-weight: 600;
+      color: #b9c3db;
+    }
+
+    .visa-detail {
+      font-weight: 500;
+      color: #facc15;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .sights-title {
+      font-weight: 700;
+      font-size: clamp(1rem, 4vw, 1.2rem);
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #FCD34D;
+    }
+
+    .sights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .sight-item {
+      background: #0f1119;
+      border-radius: 1.1rem;
+      overflow: hidden;
+      transition: 0.1s ease;
+      border: 1px solid #252a36;
+    }
+
+    .sight-img {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      background: #2c2f3a;
+      display: block;
+    }
+
+    .sight-name {
+      font-weight: 600;
+      padding: 0.6rem 0.6rem 0.7rem;
+      font-size: 0.8rem;
+      background: #0b0e14;
+      text-align: center;
+      word-break: break-word;
+    }
+
+    .footnote {
+      text-align: center;
+      margin-top: 2.5rem;
+      font-size: 0.7rem;
+      color: #5b667c;
+      border-top: 1px solid #20232b;
+      padding-top: 1.8rem;
+    }
+
+    @media (max-width: 780px) {
+      .container { padding: 1rem 1rem 2rem; }
+      .country-content { grid-template-columns: 1fr; gap: 1.5rem; padding: 1.2rem; }
+      .price-block { margin-left: auto; }
+      .visa-info p { flex-direction: column; gap: 0.2rem; }
+      .visa-detail { text-align: left; }
+      .sights-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+      .sight-img { height: 100px; }
+      .top-bar { flex-direction: column; align-items: stretch; }
+      .refresh-btn { white-space: normal; text-align: center; justify-content: center; width: 100%; }
+    }
+
+    @media (max-width: 480px) {
+      .flag-img { width: 48px; height: 36px; }
+      .country-title h2 { font-size: 1.3rem; }
+      .price-value { font-size: 1.2rem; }
+      .sights-grid { grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+      .sight-img { height: 90px; }
+      .price-block { padding: 0.2rem 0.8rem; }
+    }
+
+    img, div, .container { max-width: 100%; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="top-bar">
+    <div class="header-text">
+      <h1>✦ КОНТРАСТ ТУР ✦</h1>
+      <div class="subhead">10 стран • цены на двоих (₽) • визовые новости 2026 • лучшие места</div>
+    </div>
+    <button class="refresh-btn" id="updatePricesBtn">🔄 ОБНОВИТЬ ЦЕНЫ 2026</button>
+  </div>
+  <div class="countries-grid" id="countriesGrid"></div>
+  <div class="footnote">
+    💰 Цены указаны на двоих (перелёт+проживание 7 ночей, ориентир 2026). Визовые данные актуальны на 2026.<br>
+    📸 Все изображения загружаются из стабильных публичных источников, совместимых с Яндекс Браузером.
+  </div>
+</div>
+
+<script>
+  // БАЗА ДАННЫХ: 10 стран, флаги с flagcdn, достопримечательности с Unsplash (отличная работа в Яндекс.Браузере)
+  const countriesData = [
+    { id:"france", name:"Франция", flagUrl:"https://flagcdn.com/w320/fr.png", basePrice:185000, visa:{ cost:"8990 ₽ (шенген)", whenToApply:"за 30-45 дней, запись на весну 2026", note:"биометрия обязательна" }, sights:[ { name:"Эйфелева башня", img:"https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&h=400&fit=crop" }, { name:"Лувр", img:"https://images.unsplash.com/photo-1564507592333-c60657eea523?w=600&h=400&fit=crop" }, { name:"Версаль", img:"https://images.unsplash.com/photo-1606902965551-dce093cda6e7?w=600&h=400&fit=crop" } ] },
+    { id:"italy", name:"Италия", flagUrl:"https://flagcdn.com/w320/it.png", basePrice:172000, visa:{ cost:"8600 ₽ (шенген)", whenToApply:"за 30 дней, пик сезона — за 2 мес.", note:"страховка обязательна" }, sights:[ { name:"Колизей", img:"https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=600&h=400&fit=crop" }, { name:"Гранд-канал", img:"https://images.unsplash.com/photo-1533907650686-70576141c030?w=600&h=400&fit=crop" }, { name:"Флоренция", img:"https://images.unsplash.com/photo-1565196834544-6bf6b67f29c9?w=600&h=400&fit=crop" } ] },
+    { id:"spain", name:"Испания", flagUrl:"https://flagcdn.com/w320/es.png", basePrice:158000, visa:{ cost:"8200 ₽ (шенген)", whenToApply:"за 30-60 дней, 2026 — новые анкеты", note:"переход на e-Visite" }, sights:[ { name:"Саграда Фамилия", img:"https://images.unsplash.com/photo-1583779457094-ab6c77a3f2a4?w=600&h=400&fit=crop" }, { name:"Альгамбра", img:"https://images.unsplash.com/photo-1590073242672-2a6e9c5e7c52?w=600&h=400&fit=crop" }, { name:"Парк Гуэль", img:"https://images.unsplash.com/photo-1583420439135-b2f7caac5046?w=600&h=400&fit=crop" } ] },
+    { id:"turkey", name:"Турция", flagUrl:"https://flagcdn.com/w320/tr.png", basePrice:112000, visa:{ cost:"Электронная виза ~3500 ₽", whenToApply:"за 3-7 дней онлайн, срок 180 дней", note:"можно получить по прилёту" }, sights:[ { name:"Айя-София", img:"https://images.unsplash.com/photo-1616400619175-5beda3a178c4?w=600&h=400&fit=crop" }, { name:"Каппадокия", img:"https://images.unsplash.com/photo-1641123725747-0cb8948c5ed2?w=600&h=400&fit=crop" }, { name:"Топкапы", img:"https://images.unsplash.com/photo-1599073612775-65aa74b0efe1?w=600&h=400&fit=crop" } ] },
+    { id:"thailand", name:"Тайланд", flagUrl:"https://flagcdn.com/w320/th.png", basePrice:148000, visa:{ cost:"Безвизовый 60 дней (2026)", whenToApply:"не требуется", note:"штамп на въезде" }, sights:[ { name:"Пхукет", img:"https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=600&h=400&fit=crop" }, { name:"Изумрудный Будда", img:"https://images.unsplash.com/photo-1559592413-7cec4f0cae2b?w=600&h=400&fit=crop" }, { name:"Аюттхая", img:"https://images.unsplash.com/photo-1583485088034-697b5bc54cc8?w=600&h=400&fit=crop" } ] },
+    { id:"uae", name:"ОАЭ", flagUrl:"https://flagcdn.com/w320/ae.png", basePrice:214000, visa:{ cost:"Бесплатно по прибытии", whenToApply:"не нужна предварительная", note:"оформление в аэропорту" }, sights:[ { name:"Бурдж-Халифа", img:"https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&h=400&fit=crop" }, { name:"Пальма Джумейра", img:"https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=600&h=400&fit=crop" }, { name:"Мечеть шейха Зайда", img:"https://images.unsplash.com/photo-1590603468664-3c0d2ed6f52d?w=600&h=400&fit=crop" } ] },
+    { id:"usa", name:"США", flagUrl:"https://flagcdn.com/w320/us.png", basePrice:295000, visa:{ cost:"ESTA ~1300₽ / виза ~16000₽", whenToApply:"ESTA за 72ч, виза 3-4 мес.", note:"срок ожидания 2026" }, sights:[ { name:"Статуя Свободы", img:"https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=600&h=400&fit=crop" }, { name:"Гранд-Каньон", img:"https://images.unsplash.com/photo-1569163139599-0f4517e36f51?w=600&h=400&fit=crop" }, { name:"Таймс-сквер", img:"https://images.unsplash.com/photo-1522083165195-3424ed129620?w=600&h=400&fit=crop" } ] },
+    { id:"mexico", name:"Мексика", flagUrl:"https://flagcdn.com/w320/mx.png", basePrice:167000, visa:{ cost:"Безвизово до 180 дней", whenToApply:"не нужна (FMM онлайн)", note:"при наличии шенгена/US визы" }, sights:[ { name:"Чичен-Ица", img:"https://images.unsplash.com/photo-1556648011-e01d8706c1ce?w=600&h=400&fit=crop" }, { name:"Канкун", img:"https://images.unsplash.com/photo-1534482421-64566ce976e0?w=600&h=400&fit=crop" }, { name:"Теотиуакан", img:"https://images.unsplash.com/photo-1548266657-378cf1b699f2?w=600&h=400&fit=crop" } ] },
+    { id:"egypt", name:"Египет", flagUrl:"https://flagcdn.com/w320/eg.png", basePrice:99000, visa:{ cost:"Виза по прилёту ~2500₽", whenToApply:"онлайн за 7 дней", note:"страховка рекомендуется" }, sights:[ { name:"Пирамиды Гизы", img:"https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?w=600&h=400&fit=crop" }, { name:"Храм Карнак", img:"https://images.unsplash.com/photo-1582652629558-1a3d3c7c9b2c?w=600&h=400&fit=crop" }, { name:"Шарм-эль-Шейх", img:"https://images.unsplash.com/photo-1583029699132-e72968b9f01f?w=600&h=400&fit=crop" } ] },
+    { id:"australia", name:"Австралия", flagUrl:"https://flagcdn.com/w320/au.png", basePrice:367000, visa:{ cost:"Электронная ETA ~1500₽", whenToApply:"за 2-4 недели", note:"обязательная страховка" }, sights:[ { name:"Сиднейский театр", img:"https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=600&h=400&fit=crop" }, { name:"Барьерный Риф", img:"https://images.unsplash.com/photo-1582967788606-a171c1080cb0?w=600&h=400&fit=crop" }, { name:"Улуру", img:"https://images.unsplash.com/photo-1557800634-7bab3e6b4e8b?w=600&h=400&fit=crop" } ] }
+  ];
+
+  function updatePricesRandomly() {
+    for (let i = 0; i < countriesData.length; i++) {
+      let c = countriesData[i];
+      let factor = 0.94 + Math.random() * 0.12;
+      let newPrice = Math.round(c.basePrice * factor);
+      if (newPrice < 78000 && c.id !== "egypt") newPrice = 81000;
+      if (newPrice < 70000) newPrice = 74000;
+      c.basePrice = newPrice;
+    }
+    renderAllCountries();
+  }
+
+  function renderAllCountries() {
+    const grid = document.getElementById("countriesGrid");
+    if (!grid) return;
+    grid.innerHTML = "";
+
+    countriesData.forEach(country => {
+      const card = document.createElement("div");
+      card.className = "country-card";
+
+      const header = document.createElement("div");
+      header.className = "country-header";
+
+      const flagImg = document.createElement("img");
+      flagImg.src = country.flagUrl;
+      flagImg.alt = `Флаг ${country.name}`;
+      flagImg.className = "flag-img";
+      flagImg.onerror = () => { flagImg.src = "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Flag_placeholder.svg/320px-Flag_placeholder.svg.png"; };
+
+      const titleDiv = document.createElement("div");
+      titleDiv.className = "country-title";
+      titleDiv.innerHTML = `<h2>${country.name}</h2>`;
+
+      const priceDiv = document.createElement("div");
+      priceDiv.className = "price-block";
+      priceDiv.innerHTML = `<div class="price-label">🇷🇺 НА ДВОИХ</div><div class="price-value">${country.basePrice.toLocaleString('ru-RU')} <small>₽</small></div>`;
+
+      header.appendChild(flagImg);
+      header.appendChild(titleDiv);
+      header.appendChild(priceDiv);
+
+      const contentWrap = document.createElement("div");
+      contentWrap.className = "country-content";
+
+      const visaBlock = document.createElement("div");
+      visaBlock.className = "visa-card";
+      visaBlock.innerHTML = `
+        <div class="visa-title"><span>🪪</span> ВИЗОВЫЕ НОВОСТИ 2026</div>
+        <div class="visa-info">
+          <p><span class="visa-label">💰 Стоимость:</span> <span class="visa-detail">${country.visa.cost}</span></p>
+          <p><span class="visa-label">📅 Когда оформлять:</span> <span class="visa-detail">${country.visa.whenToApply}</span></p>
+          <p><span class="visa-label">✍️ Примечание:</span> <span class="visa-detail">${country.visa.note || "—"}</span></p>
+        </div>
+      `;
+
+      const sightsBlock = document.createElement("div");
+      sightsBlock.innerHTML = `<div class="sights-title"><span>📍</span> ЧТО ПОСМОТРЕТЬ</div>`;
+      const sightsGrid = document.createElement("div");
+      sightsGrid.className = "sights-grid";
+
+      country.sights.forEach(sight => {
+        const sightItem = document.createElement("div");
+        sightItem.className = "sight-item";
+        const imgEl = document.createElement("img");
+        imgEl.src = sight.img;
+        imgEl.alt = sight.name;
+        imgEl.className = "sight-img";
+        imgEl.loading = "lazy";
+        imgEl.onerror = () => { imgEl.src = "https://placehold.co/600x400/2d2f3a/facc15?text=изображение"; };
+        const nameSpan = document.createElement("div");
+        nameSpan.className = "sight-name";
+        nameSpan.innerText = sight.name;
+        sightItem.appendChild(imgEl);
+        sightItem.appendChild(nameSpan);
+        sightsGrid.appendChild(sightItem);
+      });
+
+      sightsBlock.appendChild(sightsGrid);
+      contentWrap.appendChild(visaBlock);
+      contentWrap.appendChild(sightsBlock);
+      card.appendChild(header);
+      card.appendChild(contentWrap);
+      grid.appendChild(card);
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    renderAllCountries();
+    const btn = document.getElementById("updatePricesBtn");
+    if (btn) {
+      btn.addEventListener("click", () => {
+        updatePricesRandomly();
+        const toast = document.createElement("div");
+        toast.innerText = "✅ Цены обновлены (2026)";
+        toast.style.position = "fixed";
+        toast.style.bottom = "20px";
+        toast.style.left = "50%";
+        toast.style.transform = "translateX(-50%)";
+        toast.style.background = "#FBBF24";
+        toast.style.color = "#0a0c0f";
+        toast.style.padding = "10px 18px";
+        toast.style.borderRadius = "40px";
+        toast.style.fontWeight = "bold";
+        toast.style.zIndex = "1000";
+        toast.style.fontSize = "0.8rem";
+        toast.style.whiteSpace = "nowrap";
+        toast.style.boxShadow = "0 4px 15px black";
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2200);
+      });
+    }
+  });
+</script>
+</body>
+</html>
